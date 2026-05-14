@@ -15,7 +15,7 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
-            touch-action: pan-y; /* Permite scroll vertical pero controlamos el horizontal */
+            touch-action: pan-y;
         }
 
         .nombres-novios {
@@ -56,7 +56,7 @@
             width: 100%;
             max-width: 450px;
             margin: 0 auto;
-            height: 300px;
+            height: 280px;
         }
         
         .tab-btn {
@@ -67,10 +67,8 @@
         .tab-btn::after {
             content: '';
             position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -2px;
-            left: 50%;
+            width: 0; height: 2px;
+            bottom: -2px; left: 50%;
             background-color: #4A7C59;
             transition: all 0.3s ease;
             transform: translateX(-50%);
@@ -103,27 +101,19 @@
 
         .music-control {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 20px; right: 20px;
             z-index: 100;
             background: white;
             padding: 10px 15px;
             border-radius: 50px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            display: flex; align-items: center; gap: 12px;
             border: 1px solid #D4AF37;
         }
         .music-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #4A7C59;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 40px; height: 40px;
+            border-radius: 50%; background: #4A7C59;
+            color: white; display: flex; align-items: center; justify-content: center;
         }
         .music-waves { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
         .wave { width: 3px; background: #D4AF37; height: 5px; animation: wave-anim 1s ease-in-out infinite alternate; }
@@ -131,29 +121,9 @@
         @keyframes wave-anim { from { height: 5px; } to { height: 15px; } }
         
         .no-scrollbar::-webkit-scrollbar { display: none; }
-
-        .mobile-nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.9);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            z-index: 50;
-            color: #4A7C59;
-            border: 1px solid #D4AF37;
-            opacity: 0.6;
-        }
-        .arrow-left { left: 4px; }
-        .arrow-right { right: 4px; }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-2 sm:p-8">
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-8 text-sm md:text-base">
 
     <div class="hero-bg"></div>
 
@@ -173,13 +143,6 @@
 
     <div id="main-container" class="relative w-full max-w-4xl bg-white/70 rounded-3xl shadow-2xl overflow-hidden border border-white/50 backdrop-blur-sm">
         
-        <button onclick="navigate('prev')" class="mobile-nav-arrow arrow-left md:flex hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <button onclick="navigate('next')" class="mobile-nav-arrow arrow-right md:flex hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-
         <header class="relative pt-12 pb-6 px-6 text-center border-b border-gray-100/50 bg-gradient-to-b from-white/60 to-transparent">
             <div class="text-[#D4AF37] text-2xl mb-2">✨ 💍 ✨</div>
             <div class="mb-4">
@@ -192,13 +155,14 @@
                 </div>
             </div>
             
-            <div class="mt-4 space-y-1">
+            <div class="mt-4 space-y-2">
                 <p class="text-lg tracking-[0.3em] font-bold text-[#4A7C59]" style="font-family: 'Cinzel', serif;">NUESTRA BODA</p>
                 <p class="text-2xl md:text-3xl font-bold tracking-widest text-[#d4af37]" style="font-family: 'Cinzel', serif;">
                     27 DE JUNIO
                 </p>
             </div>
 
+            <!-- CONTADOR TODO EN VERDE -->
             <div class="mt-6 flex flex-wrap justify-center gap-2 text-center">
                 <div class="bg-white/90 px-3 py-2 rounded-xl shadow-sm border border-gray-100 min-w-[65px]">
                     <span id="days" class="text-2xl text-[#4A7C59] block font-bold">00</span>
@@ -212,68 +176,70 @@
                     <span id="minutes" class="text-2xl text-[#4A7C59] block font-bold">00</span>
                     <span class="text-[9px] uppercase tracking-wider text-gray-500 font-bold">Min</span>
                 </div>
+                <div class="bg-white/90 px-3 py-2 rounded-xl shadow-sm border border-gray-100 min-w-[65px]">
+                    <span id="seconds" class="text-2xl text-[#4A7C59] block font-bold">00</span>
+                    <span class="text-[9px] uppercase tracking-wider text-gray-500 font-bold">Seg</span>
+                </div>
             </div>
-            <p class="text-[10px] text-gray-400 mt-4 italic sm:hidden">↔ Desliza para ver más ↔</p>
+            <p class="text-[10px] text-gray-400 mt-4 italic sm:hidden">↔ Desliza para navegar ↔</p>
         </header>
 
         <nav class="relative flex border-b border-gray-200 bg-white/80 overflow-x-auto no-scrollbar">
-            <button onclick="switchTab('evento')" id="btn-evento" class="tab-btn active flex-1 py-4 text-[10px] sm:text-sm uppercase tracking-tighter text-gray-600">El Evento</button>
-            <button onclick="switchTab('aventura')" id="btn-aventura" class="tab-btn flex-1 py-4 text-[10px] sm:text-sm uppercase tracking-tighter text-gray-600">Pilares</button>
-            <button onclick="switchTab('ia')" id="btn-ia" class="tab-btn flex-1 py-4 text-[10px] sm:text-sm uppercase tracking-tighter text-gray-600">Mensaje</button>
-            <button onclick="switchTab('detalles')" id="btn-detalles" class="tab-btn flex-1 py-4 text-[10px] sm:text-sm uppercase tracking-tighter text-gray-600">Asistir</button>
+            <button onclick="switchTab('evento')" id="btn-evento" class="tab-btn active flex-1 py-4 text-[10px] sm:text-xs uppercase tracking-tighter text-gray-600">El Evento</button>
+            <button onclick="switchTab('aventura')" id="btn-aventura" class="tab-btn flex-1 py-4 text-[10px] sm:text-xs uppercase tracking-tighter text-gray-600">Pilares</button>
+            <button onclick="switchTab('ia')" id="btn-ia" class="tab-btn flex-1 py-4 text-[10px] sm:text-xs uppercase tracking-tighter text-gray-600">Mensaje</button>
+            <button onclick="switchTab('detalles')" id="btn-detalles" class="tab-btn flex-1 py-4 text-[10px] sm:text-xs uppercase tracking-tighter text-gray-600">Asistencia</button>
         </nav>
 
-        <main id="swipe-area" class="relative p-4 sm:p-10 bg-transparent min-h-[400px]">
-            <!-- SECCIÓN EVENTO -->
+        <main id="swipe-area" class="relative p-4 sm:p-10 min-h-[380px]">
+            <!-- SECCIONES... -->
             <section id="evento" class="section-view active">
-                <div class="text-center mb-8">
-                    <p class="text-gray-900 italic text-xl sm:text-2xl mb-4 font-bold" style="font-family: 'Playfair Display';">"Lo que Dios une, que no lo separe el hombre."</p>
+                <div class="text-center mb-6">
+                    <p class="text-gray-900 italic text-xl font-bold" style="font-family: 'Playfair Display';">"Lo que Dios une, que no lo separe el hombre."</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="interactive-card p-5 rounded-2xl text-center">
-                        <div class="text-2xl mb-2">⛪</div>
-                        <h3 class="text-lg text-[#4A7C59] font-bold" style="font-family: 'Cinzel';">Ceremonia</h3>
-                        <p class="font-bold text-xs">Parroquia Sagrado Corazón</p>
-                        <p class="text-[#D4AF37] font-bold">6:00 PM</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="interactive-card p-4 rounded-2xl text-center">
+                        <div class="text-2xl mb-1">⛪</div>
+                        <h3 class="text-base text-[#4A7C59] font-bold" style="font-family: 'Cinzel';">Ceremonia</h3>
+                        <p class="font-bold text-[11px]">Parroquia Sagrado Corazón</p>
+                        <p class="text-[#D4AF37] font-bold text-sm">6:00 PM</p>
                     </div>
-                    <div class="interactive-card p-5 rounded-2xl text-center">
-                        <div class="text-2xl mb-2">🍾</div>
-                        <h3 class="text-lg text-[#4A7C59] font-bold" style="font-family: 'Cinzel';">Recepción</h3>
-                        <p class="font-bold text-xs">Sazón Gourmet</p>
-                        <p class="text-[#D4AF37] font-bold">7:00 PM</p>
+                    <div class="interactive-card p-4 rounded-2xl text-center">
+                        <div class="text-2xl mb-1">🍾</div>
+                        <h3 class="text-base text-[#4A7C59] font-bold" style="font-family: 'Cinzel';">Recepción</h3>
+                        <p class="font-bold text-[11px]">Sazón Gourmet</p>
+                        <p class="text-[#D4AF37] font-bold text-sm">7:00 PM</p>
                     </div>
-                    <div class="interactive-card p-5 rounded-2xl text-center">
-                        <div class="text-2xl mb-2">👗</div>
-                        <h3 class="text-lg text-[#4A7C59] font-bold" style="font-family: 'Cinzel';">Dress Code</h3>
-                        <p class="font-bold text-xs">Traje Formal</p>
+                    <div class="interactive-card p-4 rounded-2xl text-center">
+                        <div class="text-2xl mb-1">👗</div>
+                        <h3 class="text-base text-[#4A7C59] font-bold" style="font-family: 'Cinzel';">Dress Code</h3>
+                        <p class="font-bold text-[11px]">Traje Formal</p>
                     </div>
                 </div>
             </section>
 
-            <!-- SECCIÓN AVENTURA -->
             <section id="aventura" class="section-view">
                 <div class="chart-container bg-white/80 p-4 rounded-3xl shadow-lg border border-white">
                     <canvas id="adventureChart"></canvas>
                 </div>
-                <div class="mt-4 p-3 bg-white/95 rounded-xl text-center font-bold border border-[#4A7C59]/30 text-sm">
+                <div class="mt-4 p-3 bg-white/95 rounded-xl text-center font-bold border border-[#4A7C59]/30 text-xs">
                     Nuestra historia se basa en el amor y la fe.
                 </div>
             </section>
 
-            <!-- SECCIÓN DEDICATORIA -->
             <section id="ia" class="section-view">
                 <div class="max-w-2xl mx-auto space-y-4">
-                    <input id="guestName" type="text" placeholder="Tu nombre" class="w-full p-3 rounded-xl border border-gray-200 outline-none text-sm">
-                    <textarea id="guestMessage" rows="3" placeholder="Mensaje especial..." class="w-full p-3 rounded-xl border border-gray-200 outline-none text-sm"></textarea>
+                    <input id="guestName" type="text" placeholder="Tu nombre" class="w-full p-3 rounded-xl border border-gray-200 outline-none">
+                    <textarea id="guestMessage" rows="3" placeholder="Tu mensaje..." class="w-full p-3 rounded-xl border border-gray-200 outline-none"></textarea>
                     <button onclick="sendDedication()" class="w-full bg-[#4A7C59] text-white py-3 rounded-xl font-bold shadow-lg">💌 Enviar Dedicatoria</button>
                 </div>
             </section>
 
-            <!-- SECCIÓN ASISTENCIA -->
             <section id="detalles" class="section-view">
                 <div class="max-w-xl mx-auto text-center">
                     <div class="bg-white/95 rounded-3xl p-6 border border-[#4A7C59]/40 shadow-xl">
                         <h3 class="text-xl text-[#4A7C59] font-bold mb-4" style="font-family: 'Cinzel';">💌 Lluvia de Sobres</h3>
+                        <p class="text-xs text-gray-500 mb-6 italic"></p>
                         <a href="https://wa.me/573117810600" target="_blank" class="block bg-[#4A7C59] text-white py-4 rounded-full font-bold shadow-lg">Confirmar Asistencia</a>
                     </div>
                 </div>
@@ -292,19 +258,18 @@
         const tabs = ['evento', 'aventura', 'ia', 'detalles'];
         let currentIndex = 0;
 
-        // --- LÓGICA DE SWIPE (DESLIZAR) ---
         let touchstartX = 0;
         let touchendX = 0;
         const swipeArea = document.getElementById('swipe-area');
 
-        swipeArea.addEventListener('touchstart', e => { touchstartX = e.changedTouches[0].screenX; });
+        swipeArea.addEventListener('touchstart', e => { touchstartX = e.changedTouches[0].screenX; }, {passive: true});
         swipeArea.addEventListener('touchend', e => {
             touchendX = e.changedTouches[0].screenX;
             handleSwipe();
-        });
+        }, {passive: true});
 
         function handleSwipe() {
-            const threshold = 50; // Sensibilidad del deslizamiento
+            const threshold = 60;
             if (touchendX < touchstartX - threshold) navigate('next');
             if (touchendX > touchstartX + threshold) navigate('prev');
         }
@@ -338,6 +303,7 @@
             document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24)).toString().padStart(2, '0');
             document.getElementById("hours").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60)).toString().padStart(2, '0');
             document.getElementById("minutes").innerText = Math.floor((diff % (1000*60*60)) / (1000*60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000*60)) / 1000).toString().padStart(2, '0');
         }, 1000);
 
         function sendDedication() {
